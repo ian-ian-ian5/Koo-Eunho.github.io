@@ -5,6 +5,7 @@
 
 - date: "2026.07.06 ~ 07.11"
   caption: "ICML 학회"
+  caption_en: "ICML Conference"
   files:
     - "강인균.jpg"
     - "단체 사진.jpg"
@@ -14,5 +15,6 @@
 
 - date: "2026.07.25 ~ 07.26"
   caption: "DIVE 해커톤"
+  caption_en: "DIVE Hackathon"
   files:
     - "DIVE.mp4"

@@ -7,7 +7,7 @@ permalink: /contact/
 <section class="section">
   <div class="container">
     <p class="section-title">CONTACT</p>
-    <h1 data-i18n="contact.title">Contact</h1>
+    <h1 data-i18n="contact.title">오시는 길</h1>
 
     <div class="contact-grid">
       <!-- Address + Map -->
@@ -22,11 +22,12 @@ permalink: /contact/
         {% endif %}
 
         <div class="contact-map">
-          <iframe
-            src="https://maps.google.com/maps?q={{ site.lab.map_query | url_encode }}&hl=ko&z=16&output=embed"
+          <iframe title="Chonnam National University, College of Natural Sciences"
+            src="https://maps.google.com/maps?q={{ site.lab.map_query | url_encode }}&amp;hl=ko&amp;z=16&amp;output=embed"
             width="100%" height="380" style="border:0;" allowfullscreen=""
             loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
+        <a class="more" href="https://maps.google.com/maps?q={{ site.lab.map_query | url_encode }}" target="_blank" rel="noopener" data-ko="Google 지도에서 보기" data-en="Open in Google Maps">Google 지도에서 보기</a>
       </div>
 
       <!-- Email -->

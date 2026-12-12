@@ -17,33 +17,33 @@ permalink: /news/
     <p data-i18n="news.intro">랩 세미나 일정과 모든 공지사항을 시간 순으로 정리했습니다.</p>
 
     {% if announcements.size > 0 %}
-    <h2 class="news-section-title" data-ko="📋 공지사항" data-en="📋 Announcements">📋 공지사항</h2>
+    <h2 class="news-section-title" data-ko="공지사항" data-en="Announcements">공지사항</h2>
     <ul class="news-list-detailed">
       {% for item in announcements %}
         <li>
-          <span class="date">{{ item.date | date: "%b %d, %Y" }}</span>
-          <p class="news-text" data-ko="{{ item.ko }}" data-en="{{ item.en }}">{{ item.ko }}</p>
+          <span class="date">{{ item.date | date: "%Y.%m.%d" }}</span>
+          <p class="news-text" data-ko="{{ item.ko | escape }}" data-en="{{ item.en | remove: '*' | escape }}">{{ item.ko | escape }}</p>
         </li>
       {% endfor %}
     </ul>
     {% endif %}
 
     {% if upcoming.size > 0 %}
-    <h2 class="news-section-title" data-ko="📅 다가오는 세미나 / 리딩 그룹" data-en="📅 Upcoming Seminars / Reading Group">📅 다가오는 세미나 / 리딩 그룹</h2>
+    <h2 class="news-section-title" data-ko="다가오는 세미나 / 리딩 그룹" data-en="Upcoming Seminars / Reading Group">다가오는 세미나 / 리딩 그룹</h2>
     <ul class="seminar-list">
       {% for s in upcoming %}
         <li class="seminar-entry upcoming">
           <span class="date">
-            {{ s.date | date: "%b %d, %Y" }}{% if s.time %} · {{ s.time }}{% endif %}
+            {{ s.date | date: "%Y.%m.%d" }}{% if s.time %} · {{ s.time }}{% endif %}
           </span>
           <div class="seminar-info">
             <p class="seminar-presenter">
               <strong data-ko="{{ s.presenter_ko }}" data-en="{{ s.presenter_en }}">{{ s.presenter_ko }}</strong>
-              <span class="seminar-title-text"> — {{ s.title }}</span>
+              <span class="seminar-title-text"> — {{ s.title | escape }}</span>
             </p>
             {% if s.venue_ko %}
               <p class="seminar-meta">
-                <span data-ko="📍 {{ s.venue_ko }}" data-en="📍 {{ s.venue_en }}">📍 {{ s.venue_ko }}</span>
+                <span data-ko="{{ s.venue_ko }}" data-en="{{ s.venue_en }}">{{ s.venue_ko }}</span>
               </p>
             {% endif %}
           </div>
@@ -53,15 +53,15 @@ permalink: /news/
     {% endif %}
 
     {% if past_seminars.size > 0 %}
-    <h2 class="news-section-title" data-ko="📚 지난 세미나" data-en="📚 Past Seminars">📚 지난 세미나</h2>
+    <h2 class="news-section-title" data-ko="지난 세미나" data-en="Past Seminars">지난 세미나</h2>
     <ul class="seminar-list">
       {% for s in past_seminars limit: 8 %}
         <li class="seminar-entry past">
-          <span class="date">{{ s.date | date: "%b %d, %Y" }}</span>
+          <span class="date">{{ s.date | date: "%Y.%m.%d" }}</span>
           <div class="seminar-info">
             <p class="seminar-presenter">
               <strong data-ko="{{ s.presenter_ko }}" data-en="{{ s.presenter_en }}">{{ s.presenter_ko }}</strong>
-              <span class="seminar-title-text"> — {{ s.title }}</span>
+              <span class="seminar-title-text"> — {{ s.title | escape }}</span>
             </p>
           </div>
         </li>

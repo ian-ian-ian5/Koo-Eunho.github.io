@@ -1,31 +1,28 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="{{ '/' | relative_url }}">
-      <span class="brand-mark">K</span>
-      <span class="brand-text">
-        <span class="brand-name" data-i18n="brand.name">{{ site.lab.name_ko }}</span>
-        <span class="brand-affil" data-i18n="brand.affil">{{ site.lab.affiliation_ko }}</span>
-      </span>
+      <img width="38" height="38" alt="" src="{{ '/assets/images/favicon.svg' | relative_url }}">
+      {{ site.short_title }}
     </a>
-
-    <nav class="site-nav" aria-label="primary">
-      <a href="{{ '/' | relative_url }}" data-i18n="nav.home">Home</a>
-      <a href="{{ '/research/' | relative_url }}" data-i18n="nav.research">Research</a>
-      <a href="{{ '/publications/' | relative_url }}" data-i18n="nav.publications">Publications</a>
-      <a href="{{ '/members/' | relative_url }}" data-i18n="nav.members">Members</a>
-      <a href="{{ '/news/' | relative_url }}" data-i18n="nav.news">News</a>
-      <a href="{{ '/activities/' | relative_url }}" data-i18n="nav.activities">활동사진</a>
-      <a href="{{ '/share.html' | relative_url }}" data-i18n="nav.share">자료실</a>
-      <a href="{{ '/contact/' | relative_url }}" data-i18n="nav.contact">Contact</a>
-    </nav>
-
-    <button class="lang-toggle" type="button" aria-label="Toggle language">
-      <span data-lang-on="ko">EN</span>
-      <span data-lang-on="en">KO</span>
-    </button>
-
-    <button class="menu-toggle" type="button" aria-label="Open menu">
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="메뉴">
       <span></span><span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="site-nav" aria-label="Main">
+      {% assign section = page.url | split: "/" | slice: 1, 1 | first | default: "home" %}
+      {% if section == "share.html" %}{% assign section = "share" %}{% endif %}
+      {% assign sections = "home,research,publications,members,news,activities,share,contact" | split: "," %}
+      {% assign labels = "홈,연구,논문,구성원,소식,활동사진,자료실,오시는 길" | split: "," %}
+      {% for key in sections %}
+        {% assign path = "/" | append: key | append: "/" %}
+        {% if key == "home" %}{% assign path = "/" %}{% elsif key == "share" %}{% assign path = "/share.html" %}{% endif %}
+        <a href="{{ path | relative_url }}" data-i18n="nav.{{ key }}"{% if section == key %} aria-current="{% if page.url == path %}page{% else %}true{% endif %}"{% endif %}>{{ labels[forloop.index0] }}</a>
+      {% endfor %}
+    </nav>
+    <button type="button" class="lang-toggle" aria-label="Switch to English">
+      <svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2 12h20"/>
+      </svg>
+      <span data-ko="EN" data-en="KO">EN</span>
     </button>
   </div>
 </header>

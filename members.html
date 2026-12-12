@@ -11,7 +11,7 @@ permalink: /members/
     <p data-i18n="members.intro">다양한 배경과 관심사를 가진 연구자들이 함께하고 있습니다.</p>
 
     <!-- Professor -->
-    <div class="prof-card" style="margin-top:2rem;">
+    <div class="prof-card">
       <div class="prof-photo">
         {% if site.professor.photo and site.professor.photo != "" %}
           <img src="{{ site.professor.photo | relative_url }}" alt="{{ site.professor.name_en }}" onerror="this.parentNode.innerHTML='K';">
@@ -26,8 +26,8 @@ permalink: /members/
           <span data-ko="{{ site.lab.affiliation_ko }}" data-en="{{ site.lab.affiliation_en }}">{{ site.lab.affiliation_ko }}</span>
         </p>
         <div class="prof-meta">
-          <span><span class="label">Email</span><a href="mailto:{{ site.professor.email }}">{{ site.professor.email }}</a></span>
-          <span><span class="label">Office</span><span data-ko="{{ site.professor.office_ko }}" data-en="{{ site.professor.office_en }}">{{ site.professor.office_ko }}</span></span>
+          <span><span class="label" data-ko="이메일" data-en="Email">이메일</span><a href="mailto:{{ site.professor.email }}">{{ site.professor.email }}</a></span>
+          <span><span class="label" data-ko="연구실" data-en="Office">연구실</span><span data-ko="{{ site.professor.office_ko }}" data-en="{{ site.professor.office_en }}">{{ site.professor.office_ko }}</span></span>
         </div>
 
         {% if site.professor.stats %}
@@ -45,12 +45,12 @@ permalink: /members/
             <span class="stat-label">i10-index</span>
           </div>
           <div class="stat-source">
-            <a href="{{ site.professor.scholar }}" target="_blank" rel="noopener" data-ko="Google Scholar에서 보기 →" data-en="View on Google Scholar →">View on Google Scholar →</a>
+            <a href="{{ site.professor.scholar | escape }}" target="_blank" rel="noopener" data-ko="Google Scholar에서 보기" data-en="View on Google Scholar">View on Google Scholar</a>
           </div>
         </div>
         {% endif %}
 
-        <div class="hero-cta" style="margin-top:0.6rem;">
+        <div class="hero-cta">
           {% if site.professor.cv and site.professor.cv != "" %}<a class="btn btn-secondary" href="{{ site.professor.cv | relative_url }}">CV</a>{% endif %}
           {% if site.professor.github and site.professor.github != "" %}<a class="btn btn-secondary" href="{{ site.professor.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
         </div>
@@ -74,7 +74,7 @@ permalink: /members/
     <!-- Experiences -->
     {% if site.professor.experiences and site.professor.experiences.size > 0 %}
     <div class="prof-section">
-      <h3 class="prof-section-title" data-ko="경력" data-en="Experiences">Experiences</h3>
+      <h3 class="prof-section-title" data-ko="경력" data-en="Experience">Experiences</h3>
       <ul class="prof-list">
         {% for exp in site.professor.experiences %}
           <li>
@@ -85,71 +85,18 @@ permalink: /members/
     </div>
     {% endif %}
 
-    <!-- PhD Students -->
-    {% assign phds = site.members | where: "role", "phd" %}
-    {% if phds.size > 0 %}
-    <div class="members-group">
-      <h3 data-i18n="members.phd">박사과정</h3>
-      <div class="grid grid-4">
-        {% for m in phds %}{% include member-card.html m=m %}{% endfor %}
-      </div>
-    </div>
-    {% endif %}
-
-    <!-- Integrated MS-PhD -->
-    {% assign integrated = site.members | where: "role", "integrated" %}
-    {% if integrated.size > 0 %}
-    <div class="members-group">
-      <h3 data-i18n="members.integrated">석박통합과정</h3>
-      <div class="grid grid-4">
-        {% for m in integrated %}{% include member-card.html m=m %}{% endfor %}
-      </div>
-    </div>
-    {% endif %}
-
-    <!-- MS Students -->
-    {% assign mss = site.members | where: "role", "ms" %}
-    {% if mss.size > 0 %}
-    <div class="members-group">
-      <h3 data-i18n="members.ms">석사과정</h3>
-      <div class="grid grid-4">
-        {% for m in mss %}{% include member-card.html m=m %}{% endfor %}
-      </div>
-    </div>
-    {% endif %}
-
-    <!-- Bachelor's & Master's (undergrad) -->
-    {% assign ugs = site.members | where: "role", "undergrad" %}
-    {% if ugs.size > 0 %}
-    <div class="members-group">
-      <h3 data-i18n="members.undergrad">학사 및 석사 과정</h3>
-      <div class="grid grid-4">
-        {% for m in ugs %}{% include member-card.html m=m %}{% endfor %}
-      </div>
-    </div>
-    {% endif %}
-
-    <!-- Undergraduate Researchers -->
-    {% assign ugrs = site.members | where: "role", "undergrad_researcher" %}
-    {% if ugrs.size > 0 %}
-    <div class="members-group">
-      <h3 data-i18n="members.undergrad_researcher">학부연구생</h3>
-      <div class="grid grid-4">
-        {% for m in ugrs %}{% include member-card.html m=m %}{% endfor %}
-      </div>
-    </div>
-    {% endif %}
-
-    <!-- Alumni -->
-    {% assign alumni = site.members | where: "role", "alumni" %}
-    {% if alumni.size > 0 %}
-    <div class="members-group">
-      <h3 data-i18n="members.alumni">졸업생</h3>
-      <div class="grid grid-3">
-        {% for m in alumni %}{% include member-card.html m=m %}{% endfor %}
-      </div>
-    </div>
-    {% endif %}
-
+    {% assign tracks = "phd,integrated,ms,undergrad,undergrad_researcher,alumni" | split: "," %}
+    {% assign track_labels = "박사과정,석박통합과정,석사과정,학석사 연계과정,학부연구생,졸업생" | split: "," %}
+    {% for track in tracks %}
+      {% assign people = site.members | where: "role", track %}
+      {% if people.size > 0 %}
+        <section class="members-group">
+          <h2 data-i18n="members.{{ track }}">{{ track_labels[forloop.index0] }}</h2>
+          <div class="grid member-grid">
+            {% for person in people %}{% include member-card.html m=person %}{% endfor %}
+          </div>
+        </section>
+      {% endif %}
+    {% endfor %}
   </div>
 </section>

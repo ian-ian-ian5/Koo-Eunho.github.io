@@ -1,0 +1,33 @@
+<svg class="area-art" viewBox="0 0 128 90" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.4" aria-hidden="true">
+  {% case include.id %}
+  {% when 'gnn' %}
+    <path fill="#ebf3ff" d="M19 52 34 22 68 9 101 26 111 59 76 81 39 74Z"/>
+    <path d="m34 22 42 59m-57-29 50-7 32-19M68 9 39 74l62-48M34 22l35 23 42 14-72 15m37 7L68 9l43 50-35 22" stroke-opacity=".6"/>
+    <path d="m19 52 49-43 1 36-30 29m-5-52 67 4-25 55M19 52l57 29"/>
+    <g fill="currentColor">
+      <circle cx="19" cy="52" r="4"/><circle cx="68" cy="9" r="4"/><circle cx="101" cy="26" r="5"/><circle cx="39" cy="74" r="3"/>
+      <circle cx="69" cy="45" r="6"/><circle cx="76" cy="81" r="3"/>
+    </g>
+    <circle cx="34" cy="22" r="5" fill="#fff" stroke-width="2.5"/><circle cx="111" cy="59" r="4" fill="#fff" stroke-width="2.5"/>
+  {% when 'financial-ai' %}
+    <path d="M13 69h104M13 50h104M13 31h104M32 13v64M64 13v64M96 13v64" stroke-dasharray="2 4" stroke-opacity=".3"/>
+    {% for i in (0..6) %}
+      <path d="M12 57 27 42l10 7L54 26l15 13 9-10 11 5 22-24" transform="translate(0 {{ i | times: 4 }})" opacity="{{ 7 | minus: i | times: 0.12 }}"/>
+    {% endfor %}
+    <path d="M12 57 27 42l10 7L54 26l15 13 9-10 11 5 22-24" stroke-width="2.3"/>
+    <g fill="currentColor"><circle cx="12" cy="57" r="3"/><circle cx="54" cy="26" r="3.5"/><circle cx="111" cy="10" r="3.5"/></g>
+  {% when 'pinn' %}
+    {% for i in (0..12) %}
+      <path d="M6 47C30 47 35 3 58 6S91 68 118 25" transform="translate({{ i | times: 0.6 }} {{ i | times: 2.6 }})" stroke-opacity="{{ 16 | minus: i | times: 0.06 }}"/>
+      <path d="M6 47C30 47 35 3 58 6S91 68 118 25" transform="translate({{ i | times: 0.6 }} {{ i | times: 2.6 }})" pathLength="120" stroke-dasharray=".2 5.8" stroke-width="2.2"/>
+    {% endfor %}
+  {% else %}
+    {% for i in (0..2) %}
+      <g transform="translate(0 {{ 2 | minus: i | times: 16 }})">
+        <path d="M16 29 64 6l48 23-48 24Z" stroke-width="1.7" fill="#eff5ff" fill-opacity=".88"/>
+        <path d="m28 23 48 24M40 17l48 24M52 12l48 23M28 35l48-23M40 41l48-24M52 47l48-24" stroke-opacity=".48" stroke-width="1"/>
+        <circle cx="64" cy="53" r="2.7" fill="currentColor"/>
+      </g>
+    {% endfor %}
+  {% endcase %}
+</svg>

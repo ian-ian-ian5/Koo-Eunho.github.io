@@ -6,49 +6,67 @@ permalink: /research/
 
 <section class="section">
   <div class="container">
-    <p class="section-title">RESEARCH</p>
+    <p class="section-title">Research</p>
     <h1 data-i18n="research.title">연구 분야</h1>
-    <p data-i18n="research.intro">본 연구실은 딥러닝의 이론과 응용을 폭넓게 다룹니다. 아래는 현재 진행 중인 주요 연구 주제와 세부 프로젝트입니다.</p>
+    <p data-i18n="research.intro">관심 있는 분야를 선택하면 해당 프로젝트와 관련 논문으로 이동합니다.</p>
 
-    {% for group in site.data.research %}
-      <div class="research-group" id="{{ group.id }}">
-        <h2 class="research-group-title" data-ko="{{ group.title_ko }}" data-en="{{ group.title_en }}">{{ group.title_ko }}</h2>
-        <p class="research-group-intro" data-ko="{{ group.intro_ko | strip_newlines }}" data-en="{{ group.intro_en | strip_newlines }}">{{ group.intro_ko }}</p>
-
-        <div class="project-list">
-          {% for proj in group.projects %}
-            <div class="project-card">
-              <div class="project-figure"
-                   {% if proj.image == "" or proj.image == nil %}
-                     style="background: linear-gradient(135deg, {{ group.color_from }}, {{ group.color_to }});"
-                   {% endif %}>
+    <div class="catalog">
+      <nav class="area-nav" aria-label="Research areas">
+        {% for group in site.data.research %}
+          <a href="#{{ group.id }}" data-ko="{{ group.title_ko | split: ' (' | first | escape }}" data-en="{{ group.title_en | escape }}">{{ group.title_ko | split: ' (' | first }}</a>
+        {% endfor %}
+      </nav>
+      <div>
+        {% for group in site.data.research %}
+          <section class="research-group" id="{{ group.id }}">
+            <h2 data-ko="{{ group.title_ko | escape }}" data-en="{{ group.title_en | escape }}">{{ group.title_ko | escape }}</h2>
+            <p class="research-group-intro" data-ko="{{ group.intro_ko | escape }}" data-en="{{ group.intro_en | escape }}">{{ group.intro_ko | escape }}</p>
+            {% for proj in group.projects %}
+              <article class="project-card">
                 {% if proj.image and proj.image != "" %}
-                  <img src="{{ proj.image | relative_url }}" alt="{{ proj.title_en }}">
+                  <a class="project-figure" href="{{ proj.image | relative_url }}" target="_blank" rel="noopener">
+                    <img src="{{ proj.image | relative_url }}" loading="lazy" alt="{{ proj.title_en | escape }}">
+                  </a>
                 {% else %}
-                  <div class="project-placeholder">
-                    <span class="ph-acronym">{{ group.acronym }}</span>
-                    <span class="ph-venue">{{ proj.venue }}</span>
-                  </div>
+                  <div class="project-figure project-art">{% include area-art.html id=group.id %}</div>
                 {% endif %}
-              </div>
-              <div class="project-info">
-                <h3 class="project-title" data-ko="{{ proj.title_ko }}" data-en="{{ proj.title_en }}">{{ proj.title_ko }}</h3>
-                <p class="project-desc" data-ko="{{ proj.desc_ko | strip_newlines }}" data-en="{{ proj.desc_en | strip_newlines }}">{{ proj.desc_ko }}</p>
-                {% if proj.paper and proj.paper != "" %}
-                  <p class="project-paper">
-                    <span class="paper-icon">📄</span>
-                    <span class="paper-title">{{ proj.paper }}</span>
-                    {% if proj.venue and proj.venue != "—" %}
-                      <span class="paper-venue">— {{ proj.venue }}</span>
-                    {% endif %}
-                  </p>
-                {% endif %}
-              </div>
-            </div>
-          {% endfor %}
-        </div>
+                <div>
+                  <h3 data-ko="{{ proj.title_ko | escape }}" data-en="{{ proj.title_en | escape }}">{{ proj.title_ko | escape }}</h3>
+                  <p class="project-desc" data-ko="{{ proj.desc_ko | escape }}" data-en="{{ proj.desc_en | escape }}">{{ proj.desc_ko | escape }}</p>
+                  {% if proj.paper and proj.paper != "" %}
+                    {% assign pub = site.data.publications | where: "title", proj.paper | first %}
+                    {% assign paper_url = pub.links.arxiv | default: pub.links.doi | default: pub.links.pdf %}
+                    <p class="project-paper">
+                      {% if paper_url %}<a href="{{ paper_url | escape }}" target="_blank" rel="noopener">{{ proj.paper | escape }}</a>{% else %}{{ proj.paper | escape }}{% endif %}
+                      {% if proj.venue and proj.venue != "—" %}<span>{{ proj.venue | escape }}</span>{% endif %}
+                    </p>
+                  {% endif %}
+                </div>
+              </article>
+            {% endfor %}
+          </section>
+        {% endfor %}
       </div>
-    {% endfor %}
-
+    </div>
   </div>
 </section>
+<script>
+  (() => {
+    const links = document.querySelectorAll('.area-nav a');
+    const groups = document.querySelectorAll('.research-group');
+    function markArea() {
+      const threshold = Math.min(window.innerHeight * .36, 230);
+      let active = 0;
+      groups.forEach((group, i) => {
+        if (group.getBoundingClientRect().top <= threshold) active = i;
+      });
+      links.forEach((link, i) => {
+        if (i === active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('scroll', markArea, { passive: true });
+    document.addEventListener('lab:language', markArea);
+    markArea();
+  })();
+</script>

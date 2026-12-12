@@ -5,7 +5,7 @@ layout: default
 <section class="section">
   <div class="container">
     <a href="{{ '/members/' | relative_url }}" class="back-link">
-      <span data-ko="← 구성원 목록으로" data-en="← Back to Members">← 구성원 목록으로</span>
+      <span data-ko="구성원 목록" data-en="Back to members">구성원 목록</span>
     </a>
 
     <div class="member-detail">
@@ -28,10 +28,10 @@ layout: default
           {% elsif page.role == "undergrad_researcher" %}<span data-ko="학부연구생" data-en="Undergraduate Researcher">학부연구생</span>
           {% elsif page.role == "alumni" %}<span data-ko="졸업생" data-en="Alumni">졸업생</span>
           {% endif %}
-          {% if page.affiliation %} · {{ page.affiliation }}{% endif %}
+          {% if page.affiliation and page.affiliation != "" %} · {{ page.affiliation }}{% endif %}
         </p>
 
-        {% if page.interests_ko %}
+        {% if page.interests_ko and page.interests_ko != "" %}
           <p class="member-detail-interests" data-ko="{{ page.interests_ko }}" data-en="{{ page.interests_en }}">{{ page.interests_ko }}</p>
         {% endif %}
 
@@ -48,7 +48,7 @@ layout: default
               {{ page.joined }}
             </p>
           {% endif %}
-          {% if page.office %}
+          {% if page.office and page.office != "" %}
             <p>
               <span class="label" data-ko="사무실" data-en="Office">사무실</span>:
               {{ page.office }}
@@ -57,11 +57,11 @@ layout: default
         </div>
 
         <div class="member-detail-links">
-          {% if page.cv %}<a class="btn btn-secondary" href="{{ page.cv | relative_url }}" target="_blank" rel="noopener">CV</a>{% endif %}
-          {% if page.scholar %}<a class="btn btn-secondary" href="{{ page.scholar }}" target="_blank" rel="noopener">Google Scholar</a>{% endif %}
-          {% if page.github %}<a class="btn btn-secondary" href="{{ page.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
-          {% if page.linkedin %}<a class="btn btn-secondary" href="{{ page.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
-          {% if page.website %}<a class="btn btn-secondary" href="{{ page.website }}" target="_blank" rel="noopener">Website</a>{% endif %}
+          {% if page.cv and page.cv != "" %}<a class="btn btn-secondary" href="{{ page.cv | relative_url }}" target="_blank" rel="noopener">CV</a>{% endif %}
+          {% if page.scholar and page.scholar != "" %}<a class="btn btn-secondary" href="{{ page.scholar }}" target="_blank" rel="noopener">Google Scholar</a>{% endif %}
+          {% if page.github and page.github != "" %}<a class="btn btn-secondary" href="{{ page.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+          {% if page.linkedin and page.linkedin != "" %}<a class="btn btn-secondary" href="{{ page.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+          {% if page.website and page.website != "" %}<a class="btn btn-secondary" href="{{ page.website }}" target="_blank" rel="noopener">Website</a>{% endif %}
         </div>
       </div>
     </div>
