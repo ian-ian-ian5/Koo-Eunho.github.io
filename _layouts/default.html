@@ -2,27 +2,23 @@
 <html lang="ko" data-lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
-  <meta name="description" content="{{ site.description }}">
-  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.name_en | default: page.title | escape }} · {{ site.title | escape }}</title>
+  {% seo title=false %}
+  <meta name="google-site-verification" content="YSIAM3qkJ4N8w8mAItRiIEA3IunTBxt0czzyZ_962WU">
   <link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  {% seo %}
-  <meta name="google-site-verification" content="YSIAM3qkJ4N8w8mAItRiIEA3IunTBxt0czzyZ_962WU" />
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script defer src="{{ '/assets/js/lang-toggle.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </head>
 <body>
+  <a class="skip" href="#main" data-ko="본문으로 이동" data-en="Skip to content">본문으로 이동</a>
   {% include header.html %}
-
-  <main class="page-content">
+  <main id="main" tabindex="-1">
     {{ content }}
   </main>
-
   {% include footer.html %}
-
-  <script src="{{ '/assets/js/lang-toggle.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-  <script src="{{ '/assets/js/scroll-reveal.js' | relative_url }}"></script>
 </body>
 </html>

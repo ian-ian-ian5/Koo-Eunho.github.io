@@ -27,10 +27,10 @@
   venue_en: "Bldg. 1, Rm. 213"
   time: "10:00"
 
-  type: seminar
+- type: seminar
   date: "2026-07-20"
   presenter_ko: "이형준"
-  presenter_en: "HyungjunsLee"
+  presenter_en: "Hyungjun Lee"
   title: "TBA"
   venue_ko: "1호관 213호"
   venue_en: "Bldg. 1, Rm. 213"

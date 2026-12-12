@@ -4,51 +4,109 @@ title: Publications
 permalink: /publications/
 ---
 
+{% assign years = site.data.publications | group_by: "year" | sort: "name" | reverse %}
 <section class="section">
   <div class="container">
-    <p class="section-title">PUBLICATIONS</p>
+    <p class="section-title">Publications</p>
     <h1 data-i18n="pub.title">논문</h1>
-    <p data-i18n="pub.intro">최근 발표한 연구 성과입니다. 전체 목록은 Google Scholar에서도 확인하실 수 있습니다.</p>
+    <p><span data-i18n="pub.intro">연구실에서 발표한 논문을 연도별로 모았습니다.</span>
+      <a href="{{ site.professor.scholar | escape }}" class="scholar" target="_blank" rel="noopener">Google Scholar</a>
+    </p>
 
-    {% assign pubs_by_year = site.data.publications | group_by: "year" | sort: "name" | reverse %}
-
-    {% for group in pubs_by_year %}
-      <h2 class="pub-year">{{ group.name }}</h2>
-      <ul class="pub-list">
-        {% for p in group.items %}
-          <li class="pub-item">
-            <p class="pub-title">{{ p.title }}</p>
-            <p class="pub-authors">{{ p.authors }}</p>
-            <p class="pub-venue">{{ p.venue }}</p>
-            <div class="pub-links">
-              {% if p.links.arxiv %}<a class="pub-link" href="{{ p.links.arxiv | escape }}" target="_blank" rel="noopener noreferrer">arXiv</a>{% elsif p.links.doi %}<a class="pub-link" href="{{ p.links.doi | escape }}" target="_blank" rel="noopener noreferrer" data-i18n="pub.paper">Paper</a>{% endif %}
-              {% if p.links.pdf %}<a class="pub-link" href="{{ p.links.pdf }}" target="_blank" rel="noopener" data-i18n="pub.pdf">PDF</a>{% endif %}
-              {% if p.links.code %}<a class="pub-link" href="{{ p.links.code }}" target="_blank" rel="noopener" data-i18n="pub.code">Code</a>{% endif %}
-              {% if p.links.project %}<a class="pub-link" href="{{ p.links.project }}" target="_blank" rel="noopener">Project</a>{% endif %}
-              {% if p.bibtex %}<button class="pub-link bibtex-toggle" type="button" aria-expanded="false" aria-controls="bibtex-{{ group.name }}-{{ forloop.index }}" data-i18n="pub.bibtex">BibTeX</button>{% endif %}
-            </div>
-            {% if p.bibtex %}<pre class="bibtex" id="bibtex-{{ group.name }}-{{ forloop.index }}">{{ p.bibtex | escape }}</pre>{% endif %}
-          </li>
-        {% endfor %}
-      </ul>
+    <div class="pub-filters" hidden>
+      <label class="search-field">
+        <span class="sr-only" data-ko="논문 검색" data-en="Search publications">논문 검색</span>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg>
+        <input id="paper-query" type="search" placeholder="논문 제목, 저자, 학술지 검색" autocomplete="off">
+      </label>
+      <label class="select-field">
+        <span class="sr-only" data-ko="발표 연도" data-en="Publication year">발표 연도</span>
+        <select id="paper-year">
+          <option value="" data-ko="전체 연도" data-en="All years">전체 연도</option>
+          {% for group in years %}<option value="{{ group.name }}">{{ group.name }}</option>{% endfor %}
+        </select>
+      </label>
+      <output class="pub-count" for="paper-query paper-year" aria-live="polite"></output>
+    </div>
+    <div class="no-results" hidden>
+      <p data-ko="일치하는 논문이 없습니다." data-en="No publications match your search.">일치하는 논문이 없습니다.</p>
+      <button type="button" class="btn btn-secondary" data-ko="필터 초기화" data-en="Clear filters">필터 초기화</button>
+    </div>
+    {% for group in years %}
+      <section class="pub-group" data-year="{{ group.name }}">
+        <h2 class="pub-year">{{ group.name }}</h2>
+        <ul class="pub-list">
+          {% for p in group.items %}
+            <li class="pub-item">
+              <h3 class="pub-title">{{ p.title | escape }}</h3>
+              <div class="pub-authors">{{ p.authors | escape | markdownify }}</div>
+              <p class="pub-venue">{{ p.venue | escape }}</p>
+              <div class="pub-links">
+                {% if p.links.arxiv %}<a class="pub-link" href="{{ p.links.arxiv | escape }}" target="_blank" rel="noopener noreferrer">arXiv</a>{% elsif p.links.doi %}<a class="pub-link" href="{{ p.links.doi | escape }}" target="_blank" rel="noopener noreferrer">Paper</a>{% endif %}
+                {% if p.links.pdf %}<a class="pub-link" href="{{ p.links.pdf | escape }}" target="_blank" rel="noopener">PDF</a>{% endif %}
+                {% if p.links.code %}<a class="pub-link" href="{{ p.links.code | escape }}" target="_blank" rel="noopener">Code</a>{% endif %}
+                {% if p.links.project %}<a class="pub-link" href="{{ p.links.project | escape }}" target="_blank" rel="noopener">Project</a>{% endif %}
+                {% if p.bibtex %}<button class="pub-link bibtex-toggle" type="button" aria-expanded="false" aria-controls="bibtex-{{ group.name }}-{{ forloop.index }}">BibTeX</button>{% endif %}
+              </div>
+              {% if p.bibtex %}<pre hidden class="bibtex" id="bibtex-{{ group.name }}-{{ forloop.index }}">{{ p.bibtex | escape }}</pre>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
     {% endfor %}
   </div>
 </section>
 
 <script>
-  // BibTeX 토글
-  document.querySelectorAll(".bibtex-toggle").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const pre = btn.closest(".pub-item").querySelector(".bibtex");
-      if (pre) {
-        const isOpen = pre.classList.toggle("is-open");
-        btn.setAttribute("aria-expanded", String(isOpen));
-      }
-    });
-  });
+  (() => {
+    const query = document.querySelector('#paper-query');
+    const year = document.querySelector('#paper-year');
+    const empty = document.querySelector('.no-results');
+    const count = document.querySelector('.pub-count');
+    const normalize = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const groups = Array.from(document.querySelectorAll('.pub-group'), group => ({
+      group,
+      papers: Array.from(group.querySelectorAll('.pub-item'), item => ({
+        item,
+        text: normalize(Array.from(item.querySelectorAll('.pub-title, .pub-authors, .pub-venue'), el => el.textContent).join(' '))
+      }))
+    }));
 
-  // **저자** 강조 처리 (랩 멤버 이름)
-  document.querySelectorAll(".pub-authors").forEach((el) => {
-    el.innerHTML = el.innerHTML.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-  });
+    function filter() {
+      const ko = document.documentElement.lang === 'ko';
+      query.placeholder = ko ? '논문 제목, 저자, 학술지 검색' : 'Search by title, author or venue';
+      const terms = normalize(query.value.trim()).split(/\s+/);
+      let matches = 0;
+      for (const { group, papers } of groups) {
+        const inYear = !year.value || group.dataset.year === year.value;
+        const before = matches;
+        for (const { item, text } of papers) {
+          item.hidden = !inYear || !terms.every(term => text.includes(term));
+          if (!item.hidden) matches++;
+        }
+        group.hidden = matches === before;
+      }
+      count.textContent = ko ? matches + '편' : matches + (matches === 1 ? ' paper' : ' papers');
+      empty.hidden = matches > 0;
+    }
+
+    query.addEventListener('input', filter);
+    year.addEventListener('change', filter);
+    empty.querySelector('button').addEventListener('click', () => {
+      query.value = year.value = '';
+      filter();
+      query.focus();
+    });
+    document.addEventListener('lab:language', filter);
+    document.querySelector('.pub-filters').hidden = false;
+    filter();
+
+    document.querySelectorAll('.bibtex-toggle').forEach(button => {
+      button.addEventListener('click', () => {
+        const citation = document.getElementById(button.getAttribute('aria-controls'));
+        citation.hidden = !citation.hidden;
+        button.setAttribute('aria-expanded', String(!citation.hidden));
+      });
+    });
+  })();
 </script>

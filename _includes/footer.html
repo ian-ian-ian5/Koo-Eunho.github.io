@@ -1,27 +1,25 @@
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-col">
-      <h4 data-i18n="footer.contact">Contact</h4>
-      <p>
-        <span data-i18n="footer.email_label">Email</span>:
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="{{ '/' | relative_url }}">
+          <img width="34" height="34" alt="" src="{{ '/assets/images/favicon.svg' | relative_url }}">
+          {{ site.short_title }}
+        </a>
+        <p data-ko="{{ site.lab.affiliation_ko }}" data-en="{{ site.lab.affiliation_en }}">{{ site.lab.affiliation_ko }}</p>
+      </div>
+      <div>
+        <h2 data-i18n="footer.contact">연락처</h2>
         <a href="mailto:{{ site.lab.email }}">{{ site.lab.email }}</a>
-      </p>
-      <p data-i18n="footer.address">{{ site.lab.building_ko }}</p>
+        <p><a href="{{ '/contact/' | relative_url }}" data-ko="{{ site.lab.building_ko }}" data-en="{{ site.professor.office_en }}">{{ site.lab.building_ko }}</a></p>
+      </div>
+      <div>
+        <h2 data-i18n="footer.links">바로가기</h2>
+        <a href="https://www.jnu.ac.kr/" target="_blank" rel="noopener" data-ko="전남대학교" data-en="Chonnam National University">전남대학교</a>
+        <p><a href="{{ site.professor.scholar | escape }}" target="_blank" rel="noopener">Google Scholar</a></p>
+        <p><a href="{{ '/research/' | relative_url }}" data-i18n="nav.research">연구</a></p>
+      </div>
     </div>
-
-    <div class="footer-col">
-      <h4 data-i18n="footer.lab">Lab</h4>
-      <p data-i18n="footer.lab_name">{{ site.lab.name_ko }}</p>
-      <p data-i18n="footer.lab_affil">{{ site.lab.affiliation_ko }}</p>
-    </div>
-
-    <div class="footer-col">
-      <h4 data-i18n="footer.links">Links</h4>
-      <p><a href="https://www.jnu.ac.kr/" target="_blank" rel="noopener">전남대학교</a></p>
-      <p><a href="{{ '/research/' | relative_url }}" data-i18n="nav.research">Research</a></p>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© {{ 'now' | date: "%Y" }} {{ site.lab.name_en }}. All rights reserved.</p>
+    <p class="copyright">© {{ 'now' | date: '%Y' }} {{ site.lab.name_en }}. All rights reserved.</p>
   </div>
 </footer>
